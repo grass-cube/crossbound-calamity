@@ -40,3 +40,6 @@ tmp_*
 *.keystore
 *.jks
 secrets.properties
+
+# 本机安装辅助脚本（含绝对路径）
+install_pending.bat
