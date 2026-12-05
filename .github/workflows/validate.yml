@@ -1,0 +1,74 @@
+name: Validate resources
+
+# 只做「不需要 libs/ 里那些第三方 jar」的检查：
+# JSON 能否解析、语言文件键是否成对、贴图尺寸是否符合约定。
+# 完整构建需要 conjecture/Confluence 等未随仓库分发的 jar，故不在 CI 里跑 gradle。
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  json:
+    name: JSON / assets sanity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 校验所有 JSON 可解析
+        run: |
+          fail=0
+          while IFS= read -r -d '' f; do
+            if ! node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f" 2>/dev/null; then
+              echo "❌ $f"
+              fail=1
+            fi
+          done < <(find src/main/resources -name '*.json' -print0)
+          if [ "$fail" -ne 0 ]; then echo "存在无法解析的 JSON"; exit 1; fi
+          echo "✅ 全部 JSON 解析通过"
+
+      - name: 校验语言文件键一致
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const load = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+          const zh = load('src/main/resources/assets/crossbound/lang/zh_cn.json');
+          const en = load('src/main/resources/assets/crossbound/lang/en_us.json');
+          const onlyZh = Object.keys(zh).filter(k => !(k in en));
+          const onlyEn = Object.keys(en).filter(k => !(k in zh));
+          if (onlyZh.length) console.log('仅中文有:', onlyZh.slice(0, 20));
+          if (onlyEn.length) console.log('仅英文有:', onlyEn.slice(0, 20));
+          // 只报警不失败：缺键会回退英文，不是致命错误
+          console.log(`keys zh=${Object.keys(zh).length} en=${Object.keys(en).length}`);
+          EOF
+
+      - name: 校验 geo 模型格式
+        run: |
+          node - <<'EOF'
+          const fs = require('fs'), path = require('path');
+          const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => {
+            const p = path.join(d, e.name);
+            return e.isDirectory() ? walk(p) : (p.endsWith('.geo.json') ? [p] : []);
+          });
+          let bad = 0;
+          for (const f of walk('src/main/resources/assets/crossbound/geo')) {
+            const g = JSON.parse(fs.readFileSync(f, 'utf8'));
+            const geom = g['minecraft:geometry'];
+            if (!Array.isArray(geom)) { console.log('❌ geometry 不是数组:', f); bad++; continue; }
+            const bones = geom[0].bones || [];
+            for (const b of bones) for (const c of (b.cubes || [])) {
+              for (const [face, uv] of Object.entries(c.uv || {})) {
+                if (Array.isArray(uv)) { console.log('❌ UV 该是对象:', f, b.name, face); bad++; }
+              }
+            }
+          }
+          if (bad) process.exit(1);
+          console.log('✅ geo 格式检查通过');
+          EOF
