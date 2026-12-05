@@ -1,0 +1,52 @@
+{
+  "desertscourgedeath": {
+    "sounds": [
+      {
+        "name": "crossbound:desertscourgedeath",
+        "stream": false
+      }
+    ]
+  },
+  "scourge_roar_hurried": {
+    "sounds": [
+      {
+        "name": "crossbound:scourge_roar_hurried",
+        "stream": false
+      }
+    ]
+  },
+  "scourge_roar": {
+    "sounds": [
+      {
+        "name": "crossbound:scourge_roar",
+        "stream": false
+      }
+    ]
+  },
+  "music.desert_scourge": {
+    "sounds": [
+      {
+        "name": "crossbound:music/desert_scourge",
+        "stream": true,
+        "volume": 1,
+        "attenuation_distance": 0
+      }
+    ]
+  },
+  "stormlion_hit": {
+    "sounds": [
+      {
+        "name": "crossbound:stormlion_hit",
+        "stream": false
+      }
+    ]
+  },
+  "stormlion_death": {
+    "sounds": [
+      {
+        "name": "crossbound:stormlion_death",
+        "stream": false
+      }
+    ]
+  }
+}

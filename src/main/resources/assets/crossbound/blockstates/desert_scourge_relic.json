@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "crossbound:block/desert_scourge_relic" },
+    "facing=east":  { "model": "crossbound:block/desert_scourge_relic", "y": 90 },
+    "facing=south": { "model": "crossbound:block/desert_scourge_relic", "y": 180 },
+    "facing=west":  { "model": "crossbound:block/desert_scourge_relic", "y": 270 }
+  }
+}

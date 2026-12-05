@@ -1,0 +1,6 @@
+{
+  "parent": "builtin/entity",
+  "textures": {
+    "particle": "crossbound:block/desert_scourge_relic"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "crossbound:item/barinade_bow",
+  "textures": {
+    "layer0": "crossbound:item/barinade_bow_pulling_0"
+  }
+}

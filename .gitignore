@@ -1,0 +1,42 @@
+# ---- 构建产物 ----
+build/
+out/
+dist/
+*.jar
+!.git/gitkeep
+
+# ---- 开发运行时 ----
+run/
+logs/
+crash-reports/
+
+# ---- Gradle ----
+.gradle/
+gradle/wrapper/gradle-wrapper.jar.bak
+*.pending
+
+# ---- IDE ----
+.idea/
+*.iml
+.eclipse/
+.settings/
+.classpath
+.project
+.vscode/
+
+# ---- 本地依赖（体积大、且版权属于各模组作者，不进仓库）----
+libs/*.jar
+
+# ---- 本地配置 / 备份 ----
+*.bak
+*.bak_*
+*.orig
+config/
+*.log
+tmp/
+tmp_*
+
+# ---- 敏感文件 ----
+*.keystore
+*.jks
+secrets.properties

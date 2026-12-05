@@ -1,0 +1,50 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="CC-BY-NC-SA-4.0"
+
+[[mods]]
+modId="crossbound"
+version="1.0.0"
+displayName="Crossbound: Calamity"
+displayURL="https://github.com/"
+credits="Crossbound: Calamity"
+authors="Crossbound Team"
+logoFile="logo.png"
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[dependencies.crossbound]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.crossbound]]
+    modId="confluence"
+    mandatory=true
+    versionRange="[1.2.11,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.crossbound]]
+    modId="terrablender"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.crossbound]]
+    modId="curios"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.crossbound]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Start of user code block dependencies configuration
+# End of user code block dependencies configuration

@@ -1,0 +1,30 @@
+{
+  "type": "confluence:altar",
+  "ingredients": [
+    {
+      "type": "confluence_magic_lib:amount_ingredient",
+      "count": 40,
+      "ingredient": {
+        "tag": "minecraft:sand"
+      }
+    },
+    {
+      "type": "confluence_magic_lib:amount_ingredient",
+      "count": 4,
+      "ingredient": {
+        "item": "confluence:antlion_mandible"
+      }
+    },
+    {
+      "type": "confluence_magic_lib:amount_ingredient",
+      "count": 2,
+      "ingredient": {
+        "item": "crossbound:stormlion_mandible"
+      }
+    }
+  ],
+  "result": {
+    "Count": 1,
+    "id": "crossbound:desertmedallion"
+  }
+}

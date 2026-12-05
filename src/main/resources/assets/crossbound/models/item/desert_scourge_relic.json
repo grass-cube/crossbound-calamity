@@ -1,0 +1,119 @@
+{
+  "parent": "builtin/entity",
+  "textures": {
+    "particle": "crossbound:block/desert_scourge_relic"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.3845,
+        0.3845,
+        0.3845
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.3845,
+        0.3845,
+        0.3845
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        2.25,
+        0,
+        0
+      ],
+      "scale": [
+        0.4089,
+        0.4089,
+        0.4089
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        2.25,
+        0,
+        0
+      ],
+      "scale": [
+        0.4089,
+        0.4089,
+        0.4089
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.2558,
+        0.2558,
+        0.2558
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -4,
+        0
+      ],
+      "scale": [
+        0.6403,
+        0.6403,
+        0.6403
+      ]
+    },
+    "head": {
+      "translation": [
+        0,
+        6,
+        0
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0,
+        -4,
+        0
+      ],
+      "scale": [
+        0.5133,
+        0.5133,
+        0.5133
+      ]
+    }
+  }
+}

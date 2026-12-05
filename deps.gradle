@@ -1,0 +1,31 @@
+repositories {
+maven {
+  url = "https://maven.theillusivec4.top/"
+  }
+}
+
+dependencies {
+  modRuntimeOnly 'top.theillusivec4.curios:curios-forge:5.4.2+1.20.1'
+  modCompileOnly 'top.theillusivec4.curios:curios-forge:5.4.2+1.20.1:api'
+}
+
+
+repositories {
+  maven {
+      url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+  }
+}
+
+dependencies {
+  modImplementation 'software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9'
+}
+
+
+
+dependencies {
+  compileOnly files("libs/portlib.jar")
+  compileOnly files("libs/confluence.jar")
+  compileOnly files("libs/particlestorm.jar")
+  compileOnly files("libs/terra_curio.jar")
+  compileOnly files("libs/confluence_magic_lib.jar")
+}
