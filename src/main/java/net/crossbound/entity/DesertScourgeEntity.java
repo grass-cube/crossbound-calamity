@@ -59,8 +59,8 @@ import java.util.List;
  */
 public class DesertScourgeEntity extends Monster implements GeoEntity {
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-	/** 全程唯一的移动速度（格/tick） */
-	private static final double MOVE_SPEED = 0.8;
+	/** 全程唯一的移动速度（格/tick）。0.8 → 0.64（整体减速 20%） */
+	private static final double MOVE_SPEED = 0.64;
 	private static final double BARRAGE_SPEED = 0.8;
 	/** 狂暴（离开沙漠 5 秒）时的移速倍率 */
 	private static final double ENRAGE_SPEED_SCALE = 3.6667;
