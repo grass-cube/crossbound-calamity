@@ -68,11 +68,16 @@ public class StormlionEntity extends Monster implements GeoEntity {
 	public static final double BASE_FOLLOW_RANGE = 32.0D;
 
 	/**
-	 * 难度倍率：普通 1.0、困难 2.0（泰拉专家对敌怪是翻倍）。
+	 * 血量难度倍率，统一走 {@link net.crossbound.util.DifficultyScaling}：
+	 * 简单 0.80 / 普通 1.00 / 困难 1.60。
 	 */
 	public static double difficultyScale(net.minecraft.world.Difficulty difficulty) {
-		if (difficulty == net.minecraft.world.Difficulty.HARD) return 2.0D;
-		return 1.0D;
+		return net.crossbound.util.DifficultyScaling.health(difficulty);
+	}
+
+	/** 伤害难度倍率：简单 0.80 / 普通 1.00 / 困难 1.40。 */
+	public static double difficultyDamageScale(net.minecraft.world.Difficulty difficulty) {
+		return net.crossbound.util.DifficultyScaling.damage(difficulty);
 	}
 
 	public StormlionEntity(PlayMessages.SpawnEntity packet, Level world) {
@@ -122,13 +127,14 @@ public class StormlionEntity extends Monster implements GeoEntity {
 			@javax.annotation.Nullable CompoundTag data) {
 		net.minecraft.world.entity.SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, spawnData, data);
 		double scale = difficultyScale(difficulty.getDifficulty());
+		double damageScale = difficultyDamageScale(difficulty.getDifficulty());
 		double health = BASE_HEALTH * scale;
 		if (this.getAttribute(Attributes.MAX_HEALTH) != null) {
 			this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
 			this.setHealth((float) health);
 		}
 		if (this.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
-			this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(BASE_ATTACK * scale);
+			this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(BASE_ATTACK * damageScale);
 		}
 		// 汇流不对护甲做难度乘算（只在 CreatureDifficultyScaling#offset 里给攻击方加穿透）
 		if (this.getAttribute(Attributes.ARMOR) != null) {

@@ -172,12 +172,15 @@ public class DesertScourgeEntity extends Monster implements GeoEntity {
 	public static final double BASE_ATTACK = 13.5D;
 	public static final double BASE_ARMOR = 2.0D;
 
-	/** 难度倍率：普通 1.0、困难 1.6（灾厄维基专家 6400/4000 = 1.6） */
+	/** 血量难度倍率。统一表在 {@link net.crossbound.util.DifficultyScaling}：
+	 *  简单 0.80 / 普通 1.00 / 困难 1.60（困难 = 灾厄专家 6400/4000）。 */
 	public static double difficultyScale(Difficulty difficulty) {
-		return switch (difficulty) {
-			case PEACEFUL, EASY, NORMAL -> 1.0D;
-			case HARD -> 1.6D;
-		};
+		return net.crossbound.util.DifficultyScaling.health(difficulty);
+	}
+
+	/** 伤害难度倍率，与血量分开：困难 1.40 而不是跟着血量的 1.60，理由见 DifficultyScaling 注释。 */
+	public static double difficultyDamageScale(Difficulty difficulty) {
+		return net.crossbound.util.DifficultyScaling.damage(difficulty);
 	}
 
 	public static double baseHealth(Difficulty difficulty) {
@@ -185,7 +188,7 @@ public class DesertScourgeEntity extends Monster implements GeoEntity {
 	}
 
 	public static double baseAttackDamage(Difficulty difficulty) {
-		return BASE_ATTACK * difficultyScale(difficulty);
+		return BASE_ATTACK * difficultyDamageScale(difficulty);
 	}
 
 	public static double baseArmor(Difficulty difficulty) {
@@ -386,12 +389,13 @@ public class DesertScourgeEntity extends Monster implements GeoEntity {
 			this.bossInfo.setVisible(false);
 			this.splitDone = true;
 			if (this.getAttribute(Attributes.MAX_HEALTH) != null) {
-				float hp = (float) (507.0D * (this.level().getDifficulty() == Difficulty.HARD ? 1.4D : 1.0D));
+				float hp = (float) (507.0D * net.crossbound.util.DifficultyScaling.health(this.level().getDifficulty()));
 				this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
 				this.setHealth(hp);
 			}
 			if (this.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
-				this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(4.6D);
+				this.getAttribute(Attributes.ATTACK_DAMAGE)
+						.setBaseValue(4.6D * net.crossbound.util.DifficultyScaling.damage(this.level().getDifficulty()));
 			}
 			if (this.getAttribute(Attributes.ARMOR) != null) {
 				this.getAttribute(Attributes.ARMOR).setBaseValue(1.0D);
@@ -468,9 +472,13 @@ public class DesertScourgeEntity extends Monster implements GeoEntity {
 		}
 	}
 
-	/** 顶点齐射的发数：经典 12，困难 18，多人每多一人 +3，上限 24 */
+	/** 顶点齐射的发数：简单 10 / 普通 12 / 困难 18（wiki 经典 12、专家 18），多人每多一人 +3，上限 24 */
 	private int apexVolleyCount() {
-		int base = this.level().getDifficulty() == Difficulty.HARD ? 18 : 12;
+		int base = switch (this.level().getDifficulty()) {
+			case PEACEFUL, EASY -> 10;
+			case NORMAL -> 12;
+			case HARD -> 18;
+		};
 		int players = Math.max(1, this.findPlayers(128.0).size());
 		return Math.min(24, base + (players - 1) * 3);
 	}

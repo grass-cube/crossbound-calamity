@@ -29,16 +29,15 @@ public class DesertNuisanceEntity extends DesertScourgeEntity {
         // 不显示 boss 血条
         this.bossInfo.setVisible(false);
 
-        float health = BASE_HEALTH;
-        if (this.level().getDifficulty() == Difficulty.HARD) {
-            health *= 1.4F;
-        }
+        // 与荒漠灾虫共用同一张难度表（简单 0.80 / 普通 1.00 / 困难 1.60）
+        float health = (float) (BASE_HEALTH * net.crossbound.util.DifficultyScaling.health(this.level().getDifficulty()));
         if (this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) != null) {
             this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(health);
             this.setHealth(health);
         }
         if (this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) != null) {
-            this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(4.6D);
+            this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
+                    .setBaseValue(4.6D * net.crossbound.util.DifficultyScaling.damage(this.level().getDifficulty()));
         }
         if (this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR) != null) {
             this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(1.0D);
