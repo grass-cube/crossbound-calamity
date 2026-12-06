@@ -4,34 +4,60 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.util.Mth;
 
 /**
- * 泰拉瑞亚「彩色（rainbow）」稀有度的名字动画。
+ * 泰拉瑞亚「彩色（rainbow）」稀有度的名字动画 —— 逐字节照抄汇流的实现。
  *
- * <p>照抄汇流的观感：<b>整串文字共用同一个颜色</b>，所有字同时变色，
- * 不是逐字做彩虹渐变（那是另一种常见的做法，但汇流不是这样）。</p>
+ * <p>汇流的出处是 {@code org.confluence.lib.client.color.ExpertColorAnimation}：
+ * 它不按 HSV 走色环，而是<b>逐 tick 只推一个通道、每次 ±7</b>，
+ * 一个通道推到 0 或 255 就换下一个通道，六个阶段依次是</p>
  *
- * <p>实现上仍然逐字给每个字显式写一份颜色，而不是只给父级套一个 Style：
- * 汇流的 {@code LibClientGameEvents#renderTooltip} 会在 tooltip 第 0 行上
- * 做 {@code copy().withColor(rarity.color())}，只改父级样式；
- * 而 {@code Style#applyTo} 是子级优先，所以逐字写死的颜色不会被它盖掉，
- * 无论两边的监听谁先谁后，看到的都是彩色。</p>
+ * <pre>
+ *   绿 +7  →  红 -7  →  蓝 +7  →  绿 -7  →  红 +7  →  蓝 -7  →  回到第一步
+ *   (红→黄)   (黄→绿)   (绿→青)   (青→蓝)   (蓝→洋红)  (洋红→红)
+ * </pre>
+ *
+ * <p>所以观感是：六个饱和色之间以 7 为步长硬切（能看到明显的一格一格），
+ * 每个通道需要 {@code ceil(255 / 7) = 37} tick，一轮
+ * {@code 37 × 6 = 222} tick ≈ <b>11.1 秒</b>，与实测的「大概 10 秒」对得上。
+ * 用 HSV 连续插值做出来的观感完全不同（色彩过渡平滑、没有台阶），这就是之前
+ * 「观感完全不同」的原因。</p>
+ *
+ * <p>颜色直接用系统时钟换算成 tick 求值，不需要每 tick 维护状态，
+ * 也就不会因为暂停/失焦而错位。整串文字共用同一个颜色。</p>
  */
 public final class RainbowText {
 
-    /** 一轮色环的时长（毫秒） */
-    private static final long PERIOD_MS = 2000L;
-    /** 饱和度，1.0 偏刺眼，0.92 接近泰拉那种霓虹感 */
-    private static final float SATURATION = 0.92F;
+    /** 每 tick 推进的通道步长，与汇流一致 */
+    private static final int STEP = 7;
+    /** 单个通道从 0 推到 255 需要的 tick 数 */
+    private static final int PHASE_TICKS = (255 + STEP - 1) / STEP;
+    /** 六个阶段 */
+    private static final int PHASES = 6;
 
     private RainbowText() {
     }
 
-    /** 当前轮次的颜色（所有字共用这一个值）。 */
+    /** 当前这一 tick 的颜色，所有字共用。 */
     public static int currentColor() {
-        float t = (float) ((System.currentTimeMillis() % PERIOD_MS) / (double) PERIOD_MS);
-        return Mth.hsvToRgb(t, SATURATION, 1.0F) & 0xFFFFFF;
+        long ticks = System.currentTimeMillis() / 50L;
+        int phase = (int) ((ticks / PHASE_TICKS) % PHASES);
+        // 1..PHASE_TICKS：第一 tick 就已经推进过一次
+        int step = (int) (ticks % PHASE_TICKS) + 1;
+        int up = Math.min(255, step * STEP);
+        int down = Math.max(0, 255 - step * STEP);
+        return switch (phase) {
+            case 0 -> rgb(255, up, 0);        // 红 → 黄
+            case 1 -> rgb(down, 255, 0);      // 黄 → 绿
+            case 2 -> rgb(0, 255, up);        // 绿 → 青
+            case 3 -> rgb(0, down, 255);      // 青 → 蓝
+            case 4 -> rgb(up, 0, 255);        // 蓝 → 洋红
+            default -> rgb(255, 0, down);     // 洋红 → 红
+        };
+    }
+
+    private static int rgb(int r, int g, int b) {
+        return (r & 0xFF) << 16 | (g & 0xFF) << 8 | (b & 0xFF);
     }
 
     /** 把整串文字全部染成同一个正在流动的颜色；每帧调用即可。 */
