@@ -2,6 +2,7 @@ package net.crossbound.item;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
@@ -14,6 +15,8 @@ import net.crossbound.CrossboundMod;
 import net.crossbound.loot.TreasureBagLoot;
 
 import net.crossbound.compat.ConfluenceCompat;
+import net.crossbound.compat.RainbowText;
+
 public class TreasurebagdesertscourgeItem extends Item {
 	/** confluence:terra_operation —— 照抄汇流的开包音效；没装汇流时退回原版拾取音 */
 	private static final SoundEvent TERRA_OPERATION = resolveTerraOperation();
@@ -53,4 +56,10 @@ public class TreasurebagdesertscourgeItem extends Item {
 		return InteractionResultHolder.success(held);
 	}
 
+
+	/** 泰拉 rainbow 稀有度：名字逐字渐变 */
+	@Override
+	public Component getName(ItemStack stack) {
+		return RainbowText.of(super.getName(stack).getString());
+	}
 }

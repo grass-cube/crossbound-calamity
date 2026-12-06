@@ -16,6 +16,8 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 
 import net.crossbound.compat.ConfluenceCompat;
+import net.crossbound.compat.RainbowText;
+import net.minecraft.network.chat.Component;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 /**
@@ -122,5 +124,11 @@ public class OceanCrestItem extends Item implements ICurioItem {
 	@Override
 	public void initializeClient(java.util.function.Consumer<IClientItemExtensions> consumer) {
 		consumer.accept(new net.crossbound.client.RainbowGlintExtension());
+	}
+
+	/** 泰拉 rainbow 稀有度：名字逐字渐变，任何时候（tooltip / 手持浮层 / curio 面板）都走这里 */
+	@Override
+	public Component getName(ItemStack stack) {
+		return RainbowText.of(super.getName(stack).getString());
 	}
 }
