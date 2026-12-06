@@ -53,7 +53,8 @@ public class SaharaSlicersItem extends BaseSwordItem implements GeoItem {
 	public SaharaSlicersItem() {
 		// 汇流口径：第 3 参是「总伤害」（内部 getAttackDamage = 值 − 阶级加成 − 1，再由 SwordItem 补齐回原值），
 		// 第 4 参是「每秒攻击次数」（内部 getAttackSpeed = 值 − 4，4.0 为不加速的基准）。短剑统一传 3.0。
-		super(Tiers.IRON, ModRarity.GREEN, 20, 3.0F,
+		// 泰拉 20 伤；汇流把泰拉短剑按约 ×0.5 折算（铜 5→2、铁 8→4、金 12→6、铂金 13→7），故 20 → 10
+		super(Tiers.IRON, ModRarity.GREEN, 10, 3.0F,
 				SwordDefinition.builder()
 						.withoutSweep()
 						// wiki：击退 6（Average）。MC 的 ATTACK_KNOCKBACK 基数为 0，折半记 +3（与灾厄其它近战一致的手感）。
