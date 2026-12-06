@@ -41,7 +41,7 @@ public class StormjawStaffItem extends SummonerWeaponItem<BabyStormlionMinion> {
 		super(ConfluenceCompat.value(ConfluenceCompat.rarity(new Item.Properties().stacksTo(1), "green"), 4000),
 				CrossboundExtraMinions.BABY_STORMLION,
 				MinionSlotType.Minion,
-				11.0F, 0.4F, 0.0F,
+				5.5F, 0.4F, 0.0F, // 泰拉 11 伤，按要求整体下调 50%
 				() -> net.crossbound.init.CrossboundModSounds.STORMLION_DEATH.get(),
 				null, null);
 	}
