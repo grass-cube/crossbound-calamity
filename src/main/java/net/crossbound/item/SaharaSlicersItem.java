@@ -162,4 +162,10 @@ public class SaharaSlicersItem extends BaseSwordItem implements GeoItem {
 		return stack.getMaxStackSize() == 1;
 	}
 
+
+	/** 泰拉武器没有耐久度：SwordItem 会按 Tiers 自动套上耐久（铁 250），这里一律关掉 */
+	@Override
+	public boolean canBeDepleted() {
+		return false;
+	}
 }

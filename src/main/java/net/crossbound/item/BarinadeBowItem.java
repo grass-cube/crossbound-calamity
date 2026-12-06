@@ -130,4 +130,10 @@ public class BarinadeBowItem extends BaseTerraBowItem {
 	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
 		tooltip.add(Component.translatable("item.crossbound.barinade.desc").withStyle(ChatFormatting.GRAY));
 	}
+
+	/** 泰拉武器没有耐久度：SwordItem 会按 Tiers 自动套上耐久（铁 250），这里一律关掉 */
+	@Override
+	public boolean canBeDepleted() {
+		return false;
+	}
 }
